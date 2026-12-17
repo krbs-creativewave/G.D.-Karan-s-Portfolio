@@ -4,7 +4,7 @@ const SRC = f => (window.FILES||{})[f.split('/').pop().replace(/\.\w+$/,'').toLo
 const CATS = {all:'All',banners:'Commercial & banners',thumbnails:'YouTube thumbnails',b2b:'B2B & posters',brand:'Brand identity'};
 
 // jpg/png mismatch ho to doosri extension try karta hai
-window.swap = img => { if (img.dataset.tried) { if (window.ART) img.src = ART(img.alt); return; } img.dataset.tried = 1;
+window.swap = img => { if (img.dataset.tried) { if (window.ART) { img.onerror = null; img.src = ART(img.alt); } return; } img.dataset.tried = 1;
   img.src = img.src.replace(/\.(jpg|png)$/i, (m,e) => e.toLowerCase()==='jpg' ? '.png' : '.jpg'); };
 const img = (f,alt,cls='') => `<img class="${cls}" src="${SRC(f)}" alt="${alt}" loading="lazy" draggable="false" onerror="swap(this)">`;
 

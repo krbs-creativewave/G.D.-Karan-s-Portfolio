@@ -8,6 +8,7 @@ let wt; window.wipe = cb => { if (RM) return cb(); const w=$('#wipe'); w.classLi
 
 let spin, ang=0, vel=.18, down=null, moved=0;
 function enhance(){
+  if ($('.bands',view)) return;
   $$('h1',view).forEach(h => { let n=0; h.setAttribute('aria-label',h.textContent);
     (h.children.length ? [...h.children] : [h]).forEach(line => line.innerHTML = line.textContent.split(' ').map(w =>
       `<span class="wd">${[...w].map(c=>`<span class="ch" style="--d:${n++*45}ms">${c}</span>`).join('')}</span>`).join(' ')); });
