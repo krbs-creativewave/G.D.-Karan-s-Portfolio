@@ -14,8 +14,8 @@ const PS = 'Photoshop', AI = 'Illustrator';
 const PROJECTS = [
   P('Rule of the World', 'thumbnails', 'Three documentary concepts: golden empire, chessboard and crowned globe.', PS, ['Golden empire', 'Rule of the World_ Golden Empire.png'], ['Chessboard', 'Final thumbnail-1.jpg'], ['Crowned globe', 'Final thumbnail-2.jpg']),
   P('GTA 6 Secret Heist', 'thumbnails', 'Cinematic gaming thumbnail.', PS, ['Final', 'GTA-6-Heist-Thumbnail-v2.png'], ['Version 1', 'GTA-6-Heist-Thumbnail-v1.png']),
-  P('Samsung Galaxy S24 Ultra', 'banners', 'Launch ad banner.', PS, ['Concept 01', 'Banner -1 -- Samsung Galaxy S24 Ultra---.jpg'], ['Version 1', 'Samsung_Galaxy_S24_Ultra__Next-Gen_AI__V1.png'], ['Version 2', 'Samsung_Galaxy_S24_Ultra__Next-Gen_AI__V2.png']),
-  P('My 2nd Monitor Unboxing', 'thumbnails', 'Unboxing thumbnail with a bold two-colour title.', PS, ['Final', 'Unboxing_My_2nd_Monitor_Thumbnail.png']),
+  P('Samsung Galaxy S24 Ultra', 'banners', 'Launch ad banner.', PS, ['Concept 01', 'Banner -1 -- Samsung Galaxy S24 Ultra---.jpg'], ['Version 1', 'Samsung Galaxy S24 Ultra_Next-Gen AI__V1.png'], ['Version 2', 'Samsung Galaxy S24 Ultra_Next-Gen AI__V2.png']),
+  P('2nd Monitor Unboxing Makeover', 'thumbnails', 'Thumbnail redesign for a creator outreach pitch: before and after, and then new versions.', PS, ['Before / After', 'Nishant-saini_2nd-Monitor_Thumbnails_Before-After_for-instagram.png'], ['V1', 'Nishant-saini_2nd-Monitor-Unboxing_Thumbnail.png'], ['V2', 'Unboxing_My_2nd_Monitor_Thumbnail.png']),
   P('Exposé thumbnail series', 'thumbnails', 'Documentary-style split and tear compositions.', PS, ['ChatGPT Astra', 'Dhruv Rathee style thumbnail -1.jpg'], ['Split tear', 'Dhruv Rathee style thumbnail -2.jpg']),
   P('Best Laptops: 25K vs 3 Lakh', 'thumbnails', 'Tech comparison thumbnail.', PS, ['Final', 'Khushalsky-thumbnail-laptops.jpg']),
   P('Minecraft Day 1 vs Day 100', 'thumbnails', 'Progression thumbnail.', PS, ['Final', 'Minecraft--Day-1_vs_Day-100--Thumbnail-v1.png']),
@@ -56,12 +56,16 @@ const SERVICES = [
   ['Motion graphics and video editing', 'Reels and Shorts with captions, sound design and colour grading, including AI-assisted workflows.']
 ];
 const PRICING = [
-  { cat: 'Graphic Design', plans: [
-    { n: 'Starter', p: '₹500', f: ['1 Basic Graphic Design', 'Clean and professional layout', '1 Revision', 'High-quality JPG/PNG delivery'] },
-    { n: 'Standard', p: '₹1,500', f: ['Premium Graphic Design', 'More detailed visual composition', '2 Revisions', 'High-quality JPG/PNG delivery', 'Source file availability (if applicable)'] },
-    { n: 'Premium', p: '₹2,500', f: ['Advanced Creative Design', 'Premium visual direction and composition', '3 Revisions', 'High-resolution exports', 'Editable source file'] }] },
-  { cat: 'AI Motion Graphics & Video Editing', plans: [
-    { n: 'Starter', p: '₹1,000', f: ['Basic AI Motion Graphics / Editing', 'Simple animation and transitions', 'Basic sound integration', '1 Revision', 'Final MP4 delivery'] },
-    { n: 'Standard', p: '₹1,700', f: ['Enhanced AI Motion Graphics', 'Creative transitions and effects', 'Sound design and synchronization', '2 Revisions', 'High-quality MP4 delivery'] },
-    { n: 'Premium', p: '₹2,500', f: ['Advanced AI Motion Graphics & Editing', 'Detailed visual effects and animations', 'Professional sound design', 'Premium editing and finishing', '3 Revisions', 'High-quality final video delivery'] }] }
+  {
+    cat: 'Graphic Design', plans: [
+      { n: 'Starter', p: '₹500', f: ['1 Basic Graphic Design', 'Clean and professional layout', '1 Revision', 'High-quality JPG/PNG delivery'] },
+      { n: 'Standard', p: '₹1,500', f: ['Premium Graphic Design', 'More detailed visual composition', '2 Revisions', 'High-quality JPG/PNG delivery', 'Source file availability (if applicable)'] },
+      { n: 'Premium', p: '₹2,500', f: ['Advanced Creative Design', 'Premium visual direction and composition', '3 Revisions', 'High-resolution exports', 'Editable source file'] }]
+  },
+  {
+    cat: 'AI Motion Graphics & Video Editing', plans: [
+      { n: 'Starter', p: '₹1,000', f: ['Basic AI Motion Graphics / Editing', 'Simple animation and transitions', 'Basic sound integration', '1 Revision', 'Final MP4 delivery'] },
+      { n: 'Standard', p: '₹1,700', f: ['Enhanced AI Motion Graphics', 'Creative transitions and effects', 'Sound design and synchronization', '2 Revisions', 'High-quality MP4 delivery'] },
+      { n: 'Premium', p: '₹2,500', f: ['Advanced AI Motion Graphics & Editing', 'Detailed visual effects and animations', 'Professional sound design', 'Premium editing and finishing', '3 Revisions', 'High-quality final video delivery'] }]
+  }
 ];

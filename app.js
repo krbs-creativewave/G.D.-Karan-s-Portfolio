@@ -3,12 +3,21 @@ const modal = $('#modal');
 const SRC = f => (window.FILES || {})[f.split('/').pop().replace(/\.\w+$/, '').toLowerCase()] || encodeURI(f);
 const CATS = { banners: 'Commercial & banners', thumbnails: 'YouTube thumbnails', b2b: 'B2B & posters', brand: 'Brand identity' };
 
-// If a .jpg/.png extension is wrong, try the other one; a generated card is shown only if both fail.
-window.swap = img => {
-  if (img.dataset.tried) { if (window.ART) { img.onerror = null; img.src = ART(img.alt); } return; } img.dataset.tried = 1;
-  img.src = img.src.replace(/\.(jpg|png)$/i, (m, e) => e.toLowerCase() === 'jpg' ? '.png' : '.jpg');
+// If an image fails, try other extensions and underscore/space spellings of the same name.
+// Only when every variant fails is a generated card shown (and the missing name is logged).
+const variants = src => {
+  const f = src.split('/').pop(), dir = src.slice(0, src.length - f.length), m = decodeURIComponent(f).match(/^(.*)\.(\w+)$/); if (!m) return [];
+  const [, b, e] = m, exts = [e, ...['png', 'jpg', 'jpeg', 'webp'].filter(x => x !== e.toLowerCase())];
+  return [...new Set([b, b.replace(/_/g, ' '), b.replace(/ /g, '_')])].flatMap(n => exts.map(x => dir + encodeURIComponent(n + '.' + x))).slice(1);
 };
-const img = (f, alt, cls = '', lazy = true) => `<img class="${cls}" src="${SRC(f)}" alt="${alt}" ${lazy ? 'loading="lazy" ' : ''}decoding="async" draggable="false" onerror="swap(this)">`;
+window.swap = img => {
+  img._q ||= variants(img.src);
+  const next = img._q.shift();
+  if (next) { img.src = next; return; }
+  img.onerror = null; console.warn('Image not found:', decodeURIComponent(img.dataset.name || img.alt));
+  if (!img.alt) img.style.display = 'none'; else if (window.ART) img.src = ART(img.alt);
+};
+const img = (f, alt, cls = '', lazy = true) => `<img class="${cls}" src="${SRC(f)}" alt="${alt}" ${lazy ? 'loading="lazy" ' : ''}decoding="async" draggable="false" data-name="${encodeURI(f)}" onerror="swap(this)">`;
 
 const card = p => `<button class="card" data-p="${PROJECTS.indexOf(p)}" aria-label="Open ${p.t}"><div class="cover">${p.c === 'brand' ? `<strong>${p.t}</strong>` : img(p.v[0][1], p.t)}<span class="badge">${p.v.length > 1 ? p.v.length + ' versions' : 'Case study'}</span></div><div class="meta"><span class="cat">${CATS[p.c]}</span><h3>${p.t}</h3></div></button>`;
 const panels = a => a.map(([h, t]) => `<div class="panel"><h3>${h}</h3><p>${t}</p></div>`).join('');
@@ -18,7 +27,7 @@ const pkg = (c, p) => `${c.cat}: ${p.n} (${p.p})`;
 $('#portrait').innerHTML = img(PHOTOS[0], 'Portrait of Karan Rai', 'portrait', false);
 $('#portrait2').innerHTML = img(PHOTOS[1], 'Karan Rai at work', 'portrait');
 $$('.social').forEach(e => e.innerHTML = SOCIALS.map(([n, g, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${g}</a>`).join(''));
-$$('.brand').forEach(b => b.insertAdjacentHTML('afterbegin', `<img class="logo" src="${encodeURI(LOGO)}" alt="" width="38" height="38" decoding="async">`));
+$$('.brand').forEach(b => b.insertAdjacentHTML('afterbegin', `<img class="logo" src="${encodeURI(LOGO)}" alt="" width="38" height="38" decoding="async" onerror="swap(this)">`));
 $('#mail').textContent = EMAIL; $('#mail').href = 'mailto:' + EMAIL;
 $('#yr').textContent = new Date().getFullYear();
 $('#how').innerHTML = panels([['One idea per frame', 'Every piece has a single message that reads at thumbnail size.'], ['Detail over decoration', 'Light, colour and type are chosen to serve the subject, not to fill space.'], ['Built for the client', 'Clear briefs, fast replies and revisions that are agreed up front.']]);
